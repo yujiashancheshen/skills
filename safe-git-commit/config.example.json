@@ -1,0 +1,64 @@
+{
+  "_comment": "提交前敏感检查配置模板。复制为 config.json 后填写真实值；config.json 已被 .gitignore 忽略，不会提交。",
+  "_syntax": {
+    "seed": "原始敏感词，自动展开大小写、分隔符、域名后缀等变体",
+    "aliases": "可选的显式别名，用于种子无法机械推导的形式（如中文拼音、内部缩写）",
+    "level": "block=命中即阻断提交；warn=命中只警告，交人工/模型判断（默认 warn）"
+  },
+
+  "org": [
+    {
+      "seed": "example-corp",
+      "aliases": ["exampleshibo", "ecorp"],
+      "level": "block"
+    }
+  ],
+
+  "internal": [
+    {
+      "seed": "INTERNAL-SYS",
+      "aliases": ["internal-sys", "isys"],
+      "level": "block"
+    }
+  ],
+
+  "person": [
+    {
+      "seed": "张三",
+      "aliases": ["zhangsan", "zhangsan01"],
+      "level": "warn"
+    }
+  ],
+
+  "domain": [
+    {
+      "seed": "internal.example.com",
+      "level": "block"
+    }
+  ],
+
+  "email_domain": [
+    {
+      "seed": "example-corp.com",
+      "level": "warn"
+    }
+  ],
+
+  "ip_ranges": [
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+  ],
+
+  "allowlist": {
+    "_comment": "误报白名单：正则或字面量，命中后跳过",
+    "patterns": ["example-fake-key", "test_token_dummy"]
+  },
+
+  "options": {
+    "short_seed_min_length": 4,
+    "_short_seed_note": "对长度不足 4 个字符的缩写只按完整词匹配并降级为 warn，避免匹配到其他单词的一部分",
+    "enable_doc_mining": true,
+    "_doc_mining_note": "check.sh --init 时是否扫描文档里的高频中文专名作为候选"
+  }
+}

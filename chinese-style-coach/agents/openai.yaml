@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人中文表达风格定制"
+  short_description: "通过简短访谈和盲选，定制适合你日常聊天和写作的中文表达规范"
+  default_prompt: "用 $chinese-style-coach 帮我找出自己的中文表达偏好，整理成一份能直接使用的提示词。"
